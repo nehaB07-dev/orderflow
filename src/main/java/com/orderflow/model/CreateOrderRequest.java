@@ -2,6 +2,7 @@ package com.orderflow.model;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
+import java.math.BigDecimal;
 
 public class CreateOrderRequest {
 
@@ -9,7 +10,7 @@ public class CreateOrderRequest {
     private String customerName;
 
     @Positive(message = "Amount must be greater than zero")
-    private double amount;
+    private BigDecimal amount;
 
     public String getCustomerName() {
         return customerName;
@@ -19,11 +20,11 @@ public class CreateOrderRequest {
         this.customerName = customerName;
     }
 
-    public double getAmount() {
+    public BigDecimal getAmount() {
         return amount;
     }
 
-    public void setAmount(double amount) {
+    public void setAmount(BigDecimal amount) {
         this.amount = amount;
     }
 }

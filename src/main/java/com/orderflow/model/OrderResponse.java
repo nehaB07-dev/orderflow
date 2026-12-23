@@ -1,16 +1,18 @@
 package com.orderflow.model;
 
+import java.math.BigDecimal;
+
 public class OrderResponse {
 
     private Long orderId;
     private String customerName;
-    private double amount;
+    private BigDecimal amount;
     private String status;
 
     public OrderResponse(
             Long orderId,
             String customerName,
-            double amount,
+            BigDecimal amount,
             String status) {
 
         this.orderId = orderId;
@@ -27,7 +29,7 @@ public class OrderResponse {
         return customerName;
     }
 
-    public double getAmount() {
+    public BigDecimal getAmount() {
         return amount;
     }
 
