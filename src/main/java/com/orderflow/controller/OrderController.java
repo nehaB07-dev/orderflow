@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -40,25 +41,25 @@ public class OrderController {
                 .body(response);
     }
 
-    @GetMapping("/customer")
-    public List<OrderResponse> getOrdersByCustomer(
-            @RequestParam String customerName) {
+    // @GetMapping("/customer")
+    // public List<OrderResponse> getOrdersByCustomer(
+    //         @RequestParam String customerName) {
 
-        return orderService.getOrdersByCustomer(customerName);
-    }
+    //     return orderService.getOrdersByCustomer(customerName);
+    // }
 
-    @GetMapping("/status")
-    public List<OrderResponse> getOrdersByStatus(
-            @RequestParam String status) {
+    // @GetMapping("/status")
+    // public List<OrderResponse> getOrdersByStatus(
+    //         @RequestParam String status) {
 
-        return orderService.getOrdersByStatus(status);
-    }
+    //     return orderService.getOrdersByStatus(status);
+    // }
 
-    @GetMapping("/paged")
-    public Page<OrderResponse> getOrdersPaged(
-            @PageableDefault(size = 10, sort = "orderId")
-            Pageable pageable) {
+    // @GetMapping("/paged")
+    // public Page<OrderResponse> getOrdersPaged(
+    //         @PageableDefault(size = 10, sort = "orderId")
+    //         Pageable pageable) {
 
-        return orderService.getAllOrders(pageable);
-    }
+    //     return orderService.getAllOrders(pageable);
+    // }
 }

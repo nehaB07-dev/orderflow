@@ -11,8 +11,9 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long orderId;
 
-    @Column(nullable = false)
-    private String customerName;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "customer_id", nullable = false)
+    private Customer customer;
 
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal amount;
@@ -23,8 +24,8 @@ public class Order {
     public Order() {
     }
 
-    public Order(String customerName, BigDecimal amount, String status) {
-        this.customerName = customerName;
+    public Order(Customer customer, BigDecimal amount, String status) {
+        this.customer = customer;
         this.amount = amount;
         this.status = status;
     }
@@ -33,8 +34,8 @@ public class Order {
         return orderId;
     }
 
-    public String getCustomerName() {
-        return customerName;
+    public Customer getCustomer() {
+        return customer;
     }
 
     public BigDecimal getAmount() {

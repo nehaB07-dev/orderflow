@@ -1,28 +1,39 @@
 package com.orderflow.service;
 
-import com.orderflow.model.CreateOrderRequest;
-import com.orderflow.model.Order;
-import com.orderflow.model.OrderResponse;
+import com.orderflow.model.*;
+import com.orderflow.repository.CustomerRepository;
 import com.orderflow.repository.OrderRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 
 import java.util.List;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class OrderService {
 
 	private final OrderRepository orderRepository;
+	private final CustomerRepository customerRepository;
 
-	public OrderService(OrderRepository orderRepository) {
+	public OrderService(
+			OrderRepository orderRepository,
+			CustomerRepository customerRepository) {
+
 		this.orderRepository = orderRepository;
+		this.customerRepository = customerRepository;
 	}
 
+	@Transactional
 	public OrderResponse createOrder(CreateOrderRequest request) {
 
+		Customer customer = customerRepository.findById(
+				request.getCustomerId()
+		).orElseThrow(() ->
+				new IllegalArgumentException("Customer not found")
+		);
+
 		Order order = new Order(
-				request.getCustomerName(),
+				customer,
 				request.getAmount(),
 				"PLACED"
 		);
@@ -31,61 +42,23 @@ public class OrderService {
 
 		return new OrderResponse(
 				savedOrder.getOrderId(),
-				savedOrder.getCustomerName(),
+				savedOrder.getCustomer().getName(),
 				savedOrder.getAmount(),
 				savedOrder.getStatus()
 		);
 	}
 
+	@Transactional(readOnly = true)
 	public List<OrderResponse> getAllOrders() {
 
-		return orderRepository.findAll()
+		return orderRepository.findAllWithCustomer()
 				.stream()
 				.map(order -> new OrderResponse(
 						order.getOrderId(),
-						order.getCustomerName(),
+						order.getCustomer().getName(),
 						order.getAmount(),
 						order.getStatus()
 				))
 				.toList();
-	}
-
-	public List<OrderResponse> getOrdersByCustomer(
-			String customerName) {
-
-		return orderRepository.findByCustomerName(customerName)
-				.stream()
-				.map(order -> new OrderResponse(
-						order.getOrderId(),
-						order.getCustomerName(),
-						order.getAmount(),
-						order.getStatus()
-				))
-				.toList();
-	}
-
-	public List<OrderResponse> getOrdersByStatus(
-			String status) {
-
-		return orderRepository.findByStatus(status)
-				.stream()
-				.map(order -> new OrderResponse(
-						order.getOrderId(),
-						order.getCustomerName(),
-						order.getAmount(),
-						order.getStatus()
-				))
-				.toList();
-	}
-
-	public Page<OrderResponse> getAllOrders(Pageable pageable) {
-
-		return orderRepository.findAll(pageable)
-				.map(order -> new OrderResponse(
-						order.getOrderId(),
-						order.getCustomerName(),
-						order.getAmount(),
-						order.getStatus()
-				));
 	}
 }

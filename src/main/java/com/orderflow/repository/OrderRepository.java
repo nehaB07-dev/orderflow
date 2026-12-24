@@ -20,4 +20,11 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     List<Order> findByCustomerNameAndStatus(
             String customerName,
             String status);
+
+    @Query("""
+       SELECT o
+       FROM Order o
+       JOIN FETCH o.customer
+       """)
+    List<Order> findAllWithCustomer();
 }
